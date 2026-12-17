@@ -36,7 +36,7 @@ Nothing inside `~/ROMs` is ever removed or changed; missing system folders are c
 
 ## Playing: open Arcade.app
 
-Open **Arcade** (`/Applications/Arcade.app`, RetroArch's icon), not RetroArch.app.
+Always open **Arcade** (`/Applications/Arcade.app`, RetroArch's icon), never RetroArch.app. `install.sh` puts Arcade in the Dock and takes RetroArch.app out of it (`steps/55-dock.sh`).
 
 The MacBook Air panel is 2560 × 1664 pixels, but macOS runs it in a scaled mode (for example 1710 × 1112 points, drawn at 3420 × 2224 and shrunk to fit). That resampling smears CRT scanlines and the phosphor mask. Arcade.app switches the built-in display to 1280 × 832 HiDPI, which is exactly 2560 × 1664 pixels, opens RetroArch, and gives the display back when RetroArch quits. RetroArch then renders at **2560 × 1606**: the full panel width and the full height below the notch.
 
