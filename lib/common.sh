@@ -41,7 +41,8 @@ print_summary() {
       awk -F'\t' '$1=="MISSING" {print "  ! " $2}' "$SUMMARY_FILE"
     fi
   fi
-  printf '\nLog: %s\n' "$LOG_FILE"
+  printf '\nTo check that every game starts: tools/smoke-test.sh\n'
+  printf 'Log: %s\n' "$LOG_FILE"
 }
 
 # --- log ---------------------------------------------------------------------------------------
