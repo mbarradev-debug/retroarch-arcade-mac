@@ -44,6 +44,18 @@ The switch is made with `kCGConfigureForAppOnly`, so macOS restores your mode wh
 
 The launcher's source is in `launcher/`; `tools/build-launcher.sh` builds it and the result is published as a [GitHub Release](https://github.com/mbarradev-debug/retroarch-arcade-mac/releases) asset that `install.sh` downloads and checks by SHA-256.
 
+## Picture size
+
+Every game keeps its original shape and always fills the full screen height (1606 pixels below the notch); black bars only appear at the sides. Scaling is not integer.
+
+| Systems | Aspect | On screen |
+|---|---|---|
+| ARCADE | From MAME: 4:3 horizontal, 3:4 vertical | 2141 × 1606 or 1205 × 1606 |
+| SNES, NES, GENESIS, MASTERSYSTEM, PSX, SATURN, ATARI2600 | 4:3 | 2141 × 1606 |
+| GBA | 3:2 | 2409 × 1606 |
+
+The aspect comes from column `aspect` of `config/systems.tsv`. `steps/45-aspect.sh` writes it as a RetroArch content-directory override (`~/RetroArch-Library/config/<core>/<SYSTEM>.cfg`), which applies only to games in `~/ROMs/<SYSTEM>`.
+
 ## Menu
 
 The menu driver is **Ozone**: a sidebar with one tab per system playlist plus Settings, a clean list, and one gameplay screenshot beside it. XMB scrolls sideways and is busier; RGUI is a low-resolution menu that looks rough on a Retina panel.
