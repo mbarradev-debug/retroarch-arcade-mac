@@ -44,7 +44,7 @@ core_is_current() {
 
 # Download a zipped core, check it, and move it into place.
 install_core_zip() {
-  local core="$1" url="$2" source="$3" expected_sha="${4:-}" work zip dylib archs
+  local core="$1" url="$2" source="$3" expected_sha="${4:-}" work zip dylib
   work="$(mktemp -d -t "core-$core")"
   zip="$work/core.zip"
   download "$url" "$zip" || { rm -rf "$work"; die "Download failed: $url"; }
@@ -54,8 +54,7 @@ install_core_zip() {
   unzip -oq "$zip" -d "$work" || { rm -rf "$work"; die "$core: the download is not a valid zip"; }
   dylib="$work/${core}_libretro.dylib"
   [[ -f "$dylib" ]] || { rm -rf "$work"; die "$core: ${core}_libretro.dylib not found in $url"; }
-  archs="$(lipo -archs "$dylib" 2>/dev/null || true)"
-  [[ " $archs " == *" arm64 "* ]] || { rm -rf "$work"; die "$core: not an arm64 core ($archs)"; }
+  has_arm64 "$dylib" || { rm -rf "$work"; die "$core: not an arm64 core ($(file -b "$dylib" 2>/dev/null))"; }
   mv -f "$dylib" "$CORES_DIR/${core}_libretro.dylib"
   rm -rf "$work"
   lock_set "$core" "$source" "$(sha256_of "$CORES_DIR/${core}_libretro.dylib")"

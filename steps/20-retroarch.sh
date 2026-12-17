@@ -14,11 +14,10 @@ app_is_valid() {
   [[ "$(defaults read "$RA_APP/Contents/Info.plist" CFBundleShortVersionString 2>/dev/null)" == "$RA_VERSION" ]] || return 1
   codesign --verify --deep --strict "$RA_APP" 2>/dev/null || return 1
   # Capture first: with pipefail, grep -q closing the pipe early would fail the check.
-  local sig archs
+  local sig
   sig="$(codesign -dv "$RA_APP" 2>&1)"
   [[ "$sig" == *"TeamIdentifier=$RA_TEAM_ID"* ]] || return 1
-  archs="$(lipo -archs "$RA_APP/Contents/MacOS/RetroArch" 2>/dev/null)"
-  [[ " $archs " == *" arm64 "* ]]
+  has_arm64 "$RA_APP/Contents/MacOS/RetroArch"
 }
 
 if app_is_valid; then

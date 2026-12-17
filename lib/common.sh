@@ -114,4 +114,13 @@ download() {
 
 sha256_of() { shasum -a 256 "$1" | cut -d' ' -f1; }
 
+# True if a Mach-O file (thin or universal) contains arm64 code. Uses file(1), which ships
+# with macOS: lipo is only a stub until the Command Line Tools are installed, and on a fresh
+# Mac it fails and opens the dialog to install them.
+has_arm64() {
+  local desc
+  desc="$(file -b "$1" 2>/dev/null)" || return 1
+  [[ "$desc" =~ (^|[^[:alnum:]])arm64($|[^[:alnum:]]) ]]
+}
+
 retroarch_running() { pgrep -xq RetroArch; }
