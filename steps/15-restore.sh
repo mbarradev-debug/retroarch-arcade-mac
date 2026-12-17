@@ -8,13 +8,13 @@
 # shellcheck shell=bash
 
 backup_root="$HOME/RetroArch-Backup"
-[[ -d "$backup_root" ]] || return 0
+[[ -d "$backup_root" ]] || { info "No backup to restore."; return 0; }
 
 backup=""
 while IFS= read -r d; do
   [[ -f "$d/.restored" ]] || { backup="$d"; break; }
 done < <(find "$backup_root" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*-[0-9]*' | sort -r)
-[[ -n "$backup" ]] || return 0
+[[ -n "$backup" ]] || { info "No backup to restore (the ones in ~/RetroArch-Backup are restored already)."; return 0; }
 
 restored=0; skipped=0
 for item in system saves states screenshots backup; do

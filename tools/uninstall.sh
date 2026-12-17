@@ -93,8 +93,8 @@ section "Uninstall RetroArch and Arcade"
 if [[ ${#backups[@]} -gt 0 ]]; then
   printf '\n  Copied first to %s (install.sh restores it):\n' "${BACKUP_DIR/#$HOME/~}"
   for item in "${backups[@]}"; do
-    printf '    %-12s %6s, %s files\n' "$item/" "$(du -sh "$LIBRARY_DIR/$item" | cut -f1)" \
-      "$(find "$LIBRARY_DIR/$item" -type f ! -name .DS_Store | wc -l | tr -d ' ')"
+    n="$(find "$LIBRARY_DIR/$item" -type f ! -name .DS_Store | wc -l | tr -d ' ')"
+    printf '    %-12s %6s, %s file%s\n' "$item/" "$(du -sh "$LIBRARY_DIR/$item" | cut -f1)" "$n" "$([[ $n -eq 1 ]] || echo s)"
   done
 fi
 printf '\n  Removed:\n'
