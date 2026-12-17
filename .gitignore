@@ -27,3 +27,4 @@
 # Local build output and caches
 /build/
 .DS_Store
+/dist/

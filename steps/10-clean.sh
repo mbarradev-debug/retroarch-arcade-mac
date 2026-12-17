@@ -5,10 +5,11 @@
 # ~/ROMs is never touched except to create missing system folders.
 # shellcheck shell=bash
 
-# Folders of ~/RetroArch-Library that hold personal data and survive every run.
-LIBRARY_KEEP=(system saves states screenshots logs backup)
+# Folders of ~/RetroArch-Library that survive every run: personal data, plus the downloaded
+# cores (binaries, not configuration; steps/30-cores.sh checks them by SHA-256).
+LIBRARY_KEEP=(system saves states screenshots logs backup cores)
 # Folders this setup creates in ~/RetroArch-Library.
-LIBRARY_SUBDIRS=(system saves states screenshots logs config playlists thumbnails cache)
+LIBRARY_SUBDIRS=(system saves states screenshots logs config playlists thumbnails cache cores)
 
 # Remove a path only if it is inside $HOME (or one of the known /Applications bundles),
 # is not ~/ROMs or inside it, and exists. Never follows a symlink: it removes the link.

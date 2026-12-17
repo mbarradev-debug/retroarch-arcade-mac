@@ -30,13 +30,36 @@ Every run starts clean. `install.sh` quits RetroArch if it is open and removes:
 - `~/Documents/RetroArch` and `~/Library/Application Support/RetroArch`
 - RetroArch's preferences, caches and saved window state in `~/Library`
 - Launchers of earlier setups: `/Applications/RetroArch Arcade.app`, `/Applications/RetroArch CRT.app`
-- Everything in `~/RetroArch-Library` except `system/` (BIOS), `saves/`, `states/`, `screenshots/`, `logs/` and `backup/`
+- Everything in `~/RetroArch-Library` except `system/` (BIOS), `saves/`, `states/`, `screenshots/`, `logs/`, `backup/` and `cores/`
 
 Nothing inside `~/ROMs` is ever removed or changed; missing system folders are created.
 
 ## Systems
 
 Systems are listed in [`config/systems.tsv`](config/systems.tsv), one row each. To add a system, add a row and run `install.sh` again.
+
+## Cores
+
+| System | Core | Why |
+|---|---|---|
+| ARCADE | MAME 2010 (`mame2010`) | MAME 0.139, the same version as the romset (0.139u1). See below. |
+| SNES | bsnes | Near cycle-exact accuracy; full speed on Apple Silicon. |
+| NES | Mesen | The most accurate NES core. |
+| GENESIS, MASTERSYSTEM | Genesis Plus GX | The most accurate maintained core covering both systems. |
+| SATURN | Beetle Saturn | Mednafen's Saturn emulation, the most faithful available. |
+| PSX | Beetle PSX HW | Mednafen accuracy; run at 1x internal resolution for the CRT shader. |
+| GBA | mGBA | Accurate and light. |
+| ATARI2600 | Stella | The reference Atari 2600 emulator. |
+
+Cores are installed to `~/RetroArch-Library/cores` from the libretro buildbot (arm64) and kept between runs. To update them: `RA_UPDATE_CORES=1 ./install.sh`.
+
+### Arcade rule: MAME 2010 only
+
+Every game in `~/ROMs/ARCADE`, CPS1, CPS2 and CPS3 included, runs with MAME 2010 and nothing else. No FinalBurn Neo, MAME 2003 or other arcade core is installed, even if a game would run there.
+
+MAME romsets are tied to a MAME version: file names and CRCs change between releases. The romset here is **0.139u1**, and MAME 2010 is the only libretro MAME core built from **0.139**. MAME 2015 (0.160), MAME 2016 (0.174) and current MAME expect newer sets (for example, CPS3 sets use `simm*` files from 0.142 on), and MAME 2003 (0.78) expects older ones.
+
+MAME 2010 is **not** taken from the buildbot: that build has two crashes that are still open upstream (on quit with a game loaded, and in CPS1/CPS2 games, [libretro/mame2010-libretro#177](https://github.com/libretro/mame2010-libretro/issues/177)). `tools/build-mame2010.sh` builds it from upstream commit `5e05495` with the fixes in `patches/mame2010/`, and the result is published as a [GitHub Release](https://github.com/mbarradev-debug/retroarch-arcade-mac/releases) asset. `install.sh` downloads that asset and checks its SHA-256, so a freshly installed Mac needs no compiler.
 
 ## Layout
 
@@ -46,6 +69,8 @@ Systems are listed in [`config/systems.tsv`](config/systems.tsv), one row each. 
 | `lib/common.sh` | Shared helpers: logging, sudo, summary, `systems.tsv` access |
 | `steps/` | One file per install step, run in file-name order |
 | `config/` | Data the steps read |
+| `patches/` | Source patches for cores built here (MAME 2010) |
+| `tools/` | Maintainer tools, not run by `install.sh` |
 
 ## What this repository never contains
 
