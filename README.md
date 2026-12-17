@@ -56,6 +56,12 @@ Every game keeps its original shape and always fills the full screen height (160
 
 The aspect comes from column `aspect` of `config/systems.tsv`. `steps/45-aspect.sh` writes it as a RetroArch content-directory override (`~/RetroArch-Library/config/<core>/<SYSTEM>.cfg`), which applies only to games in `~/ROMs/<SYSTEM>`.
 
+## Shader
+
+Every TV and arcade system uses **CRT-Royale**, flat, with an aperture grille mask (Trinitron style), scanlines and raised brightness so the mask does not dull the picture. It runs far above 60 fps on the M4. GBA has no CRT: it uses a light LCD grid that imitates the handheld's screen. Comparison and measurements: [docs/shaders.md](docs/shaders.md).
+
+The preset per system is column `shader` of `config/systems.tsv`; `steps/60-shaders.sh` writes it as a content-directory preset.
+
 ## Menu
 
 The menu driver is **Ozone**: a sidebar with one tab per system playlist plus Settings, a clean list, and one gameplay screenshot beside it. XMB scrolls sideways and is busier; RGUI is a low-resolution menu that looks rough on a Retina panel.
@@ -101,6 +107,8 @@ MAME 2010 is **not** taken from the buildbot: that build has two crashes that ar
 | `lib/common.sh` | Shared helpers: logging, sudo, summary, `systems.tsv` access |
 | `steps/` | One file per install step, run in file-name order |
 | `config/` | Data the steps read |
+| `shaders/` | Shader presets (only parameters over RetroArch's own shaders) |
+| `docs/` | Design notes and measurements |
 | `launcher/` | Source of Arcade.app (Swift) |
 | `patches/` | Source patches for cores built here (MAME 2010) |
 | `tools/` | Maintainer tools, not run by `install.sh` |

@@ -88,7 +88,7 @@ systems_rows() { awk -F'\t' '!/^[[:space:]]*(#|$)/ && $1 != "system"' "$SYSTEMS_
 systems_get() {
   local system="$1" column="$2" idx
   case "$column" in
-    system) idx=1 ;; core) idx=2 ;; core_name) idx=3 ;; database) idx=4 ;; aspect) idx=5 ;; extensions) idx=6 ;;
+    system) idx=1 ;; core) idx=2 ;; core_name) idx=3 ;; database) idx=4 ;; aspect) idx=5 ;; extensions) idx=6 ;; shader) idx=7 ;;
     *) die "Unknown systems.tsv column: $column" ;;
   esac
   systems_rows | awk -F'\t' -v s="$system" -v i="$idx" '$1==s {print $i}'
