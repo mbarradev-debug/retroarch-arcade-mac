@@ -19,6 +19,7 @@ log() { printf '\n=== %s ===\n' "$*" | tee -a "$OUT/steps.txt"; }
 
 [[ "$HOME" != "/Users/mbarra" ]] || { echo "Run this in the test account, not in the owner's account." >&2; exit 1; }
 [[ ! -e "$HOME/ROMs" && ! -e "$HOME/RetroArch-Library" ]] || { echo "This account is not clean (~/ROMs or ~/RetroArch-Library exists)." >&2; exit 1; }
+grep -qx admin <<< "$(id -Gn | tr ' ' '\n')" || { echo "$(id -un) is not an administrator: install.sh needs one. Create the test account as Administrator." >&2; exit 1; }
 
 log "Download the repository ($BRANCH) without git"
 cd "$HOME/Downloads" || exit 1

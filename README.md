@@ -10,7 +10,7 @@ How to play (controller, menu, states, shaders, games that do not start): **[doc
 
 - A Mac with Apple Silicon (arm64) and macOS; built and tested on a MacBook Air M4 13" with macOS Tahoe.
 - An internet connection during the install (RetroArch, cores, launcher and screenshots are downloaded).
-- An administrator account: `install.sh` asks for the password once.
+- An administrator account: `install.sh` asks for the password once. A Standard account is rejected before anything changes.
 - The 8BitDo M30 2.4G, connected by USB-C cable.
 - Nothing else: no Xcode, Command Line Tools, Homebrew or Python. Everything `install.sh` and `tools/smoke-test.sh` use ships with macOS.
 

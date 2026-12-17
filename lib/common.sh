@@ -70,6 +70,9 @@ sudo_once() {
     warn "RA_INSTALL_NO_SUDO=1: running without sudo."
     return 0
   fi
+  # A Standard account cannot use sudo at all: say so before sudo prints "may not run sudo".
+  grep -qx admin <<< "$(id -Gn | tr ' ' '\n')" \
+    || die "$(id -un) is not an administrator. Run install.sh from an administrator account, or make this one an administrator in System Settings > Users & Groups."
   sudo -v || die "The administrator password is needed."
   local parent=$$
   ( while kill -0 "$parent" 2>/dev/null; do sudo -n true 2>/dev/null; sleep 30; done ) &

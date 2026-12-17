@@ -8,6 +8,8 @@
 # cores, the playlists and their cores, the Named_Snaps screenshots and that history is off.
 # Each check prints ✓ or ✗; exit code 1 if any check fails. ! lines are warnings that do not
 # fail (for example a game without a screenshot in the libretro-thumbnails repository).
+# In a virtual machine, checks that need the real hardware (the panel's native resolution)
+# print "- omitido en VM" and do not fail; everything else is checked the same way.
 # Run tools/smoke-test.sh too, to check that every game starts.
 set -euo pipefail
 
@@ -17,10 +19,14 @@ export REPO_DIR
 # shellcheck source=../lib/common.sh
 source "$REPO/lib/common.sh"
 
-fails=0; warns=0
+fails=0; warns=0; skips=0
+# kern.hv_vmm_present is 1 inside a virtual machine (Tart, UTM, Parallels).
+IN_VM=0
+[[ "$(sysctl -n kern.hv_vmm_present 2>/dev/null || echo 0)" == "1" ]] && IN_VM=1
 pass() { printf '  %s✓%s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
 fail() { printf '  %s✗%s %s\n' "$C_RED" "$C_RESET" "$*"; fails=$((fails + 1)); }
 note() { printf '  %s!%s %s\n' "$C_YELLOW" "$C_RESET" "$*"; warns=$((warns + 1)); }
+skip_in_vm() { printf '  - omitido en VM: %s\n' "$*"; skips=$((skips + 1)); }
 check() { local msg="$1"; shift; if "$@" >/dev/null 2>&1; then pass "$msg"; else fail "$msg"; fi; }
 
 WORK="$(mktemp -d -t retroarch-verify)"
@@ -63,7 +69,9 @@ fi
    && "$(cfg_value video_windowed_fullscreen "$LIVE_CFG")" == "false" ]] \
   && pass "Vulkan, real fullscreen (native resolution through Arcade.app)" || fail "video driver or fullscreen settings are wrong"
 launcher_log="$LOG_DIR/arcade-launcher.log"
-if [[ -f "$launcher_log" ]] && grep -q -- '-> 1280x832' "$launcher_log"; then
+if [[ $IN_VM -eq 1 ]]; then
+  skip_in_vm "Arcade.app switching the display to 1280x832 HiDPI (needs the real panel)"
+elif [[ -f "$launcher_log" ]] && grep -q -- '-> 1280x832' "$launcher_log"; then
   pass "Arcade.app switched the display to 1280x832 HiDPI (2560x1664 pixels) last time it ran"
 else
   note "Arcade.app has not switched the display yet (open Arcade once, then run this again)"
@@ -192,7 +200,8 @@ done
 # --- result ------------------------------------------------------------------------------------
 section "Result"
 if [[ $fails -eq 0 ]]; then
-  printf '  %sEverything matches.%s%s\n' "$C_GREEN" "$C_RESET" "$([[ $warns -gt 0 ]] && echo " $warns warning(s) above.")"
+  printf '  %sEverything matches.%s%s%s\n' "$C_GREEN" "$C_RESET" "$([[ $warns -gt 0 ]] && echo " $warns warning(s) above.")" \
+    "$([[ $skips -gt 0 ]] && echo " $skips check(s) omitido en VM.")"
   printf '  Next: tools/smoke-test.sh checks that every game starts.\n'
 else
   printf '  %s%d check(s) failed.%s Run install.sh again, then this.\n' "$C_RED" "$fails" "$C_RESET"
