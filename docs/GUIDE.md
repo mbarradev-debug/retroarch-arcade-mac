@@ -24,16 +24,48 @@ Arcade.app sets the display to one pixel per panel pixel, opens RetroArch, and g
 | L, R (shoulders) | L, L2 |
 | Start, Select | Start, Select |
 
+## The menu
+
+RetroArch's menu is in Spanish; this guide gives each menu entry in English with the Spanish label you see in *italics*.
+
+- **D-pad** moves, **A** confirms, **B** goes back.
+- The left column has three tabs: **Main Menu** (*Menú principal*), with only **Quit RetroArch** (*Cerrar RetroArch*); **Settings** (*Ajustes*); and one tab per system with games, such as **MAME**.
+- Press **Left** on the D-pad to reach the left column, **Up/Down** to pick a tab, **Right** or **A** to enter it.
+- In a system's list, the gameplay screenshot of the selected game is on the right.
+
 ## Hotkeys
 
-| Press | Does |
-|---|---|
-| **Select + Start** together, during a game | Opens the menu (Quick Menu) |
-| Select + Start again | Back to the game |
+There is only one: **Select + Start** pressed together during a game opens the **Quick Menu** (*Menú rápido*). Press it again, or choose **Resume** (*Reanudar*), to go back to the game. Everything else is done from the Quick Menu, so no button combination can do something by accident in the middle of a fight.
 
-In the menu: **A** confirms, **B** goes back, the D-pad moves.
+## Playing a game
 
-To leave a game: Select + Start, then **Close Content**.
+1. Open **Arcade** from the Dock.
+2. Pick the system tab (for example **MAME**), choose the game with the D-pad and press **A**. It starts right away: each system already has its core.
+3. Arcade games: **Select** inserts a coin, **Start** starts.
+4. To leave: **Select + Start**, then **Close Content** (*Cerrar contenido*). You are back in the list.
+5. To quit: **Main Menu → Quit RetroArch** (*Menú principal → Cerrar RetroArch*). The display goes back to its normal resolution.
+
+## Saving and loading states
+
+A state saves the exact moment of the game, wherever you are. In the **Quick Menu** (Select + Start):
+
+- **Save State** (*Guardado rápido*) saves to the current slot.
+- **Load State** (*Carga rápida*) goes back to it.
+- **State Slot** (*Posición de guardado*) picks the slot, from 0 up, to keep several moments of the same game. Left/Right changes it.
+- **Undo Load State** (*Deshacer carga rápida*) brings back what you had before loading.
+
+States are kept in `~/RetroArch-Library/states` and survive every `install.sh` run. Arcade high scores and settings MAME saves by itself go to `~/RetroArch-Library/saves`.
+
+## Changing the shader
+
+Every system already has its shader: CRT-Royale (TV and arcade) or the LCD grid (GBA). To try something else during a game:
+
+1. **Select + Start → Shaders**.
+2. **Video Shaders** (*Shaders de vídeo*) turns the shader on or off.
+3. **Load Preset** (*Cargar preajuste*) opens the shader folders. This setup's presets are in `arcade/`: `crt-royale-flat-aperture.slangp`, `gba-lcd-grid.slangp`, and alternatives in `arcade/candidates/`. RetroArch's own shaders are in `shaders_slang/`.
+4. **Resume** (*Reanudar*) to see it in the game.
+
+The change lasts until you close the game: RetroArch does not save it. To change a system's shader for good, set column `shader` of `config/systems.tsv` to a preset in `shaders/` and run `install.sh` again. [docs/shaders.md](shaders.md) compares the options.
 
 ## Button layouts
 
@@ -92,3 +124,17 @@ For arcade games, the tool checks each zip against MAME 2010's (0.139) own ROM l
 The first arcade check downloads MAME 2010's ROM list once (43 MB) into the repository's `build/` folder, which is not in git.
 
 Run it again after copying console games: it covers every system with a playlist.
+
+## When a MAME game does not start
+
+MAME 2010 is MAME **0.139**, and it only runs romsets made for that version. A game that does not start almost always has a missing or wrong file. To find out which:
+
+1. Close RetroArch and run `tools/smoke-test.sh ARCADE` (see above). It names the zip to get or replace.
+2. Typical answers:
+   - **needs parent.zip (parent set)**: the game is a clone (for example `sf2cej.zip`, the Japanese version of `sf2ce.zip`) and part of its files are in the parent's zip. Copy the parent's zip to `~/ROMs/ARCADE`; it does not need to appear in the list.
+   - **needs neogeo.zip (BIOS)**: Neo Geo games need `neogeo.zip` in `~/ROMs/ARCADE`, unless their own zip already includes the BIOS files.
+   - **missing a file, or wrong CRC**: the zip is incomplete or damaged. Get a 0.139 copy of that zip.
+   - **probably from another MAME version**: the zip was made for an older or newer MAME. Get the 0.139 set.
+3. Run `install.sh` again: the game appears in the list and a missing screenshot is downloaded.
+
+A zip that is not a MAME 0.139 set at all (for example `sfzch.zip`, added to MAME after 0.139) is left out of the list; the install summary names it.

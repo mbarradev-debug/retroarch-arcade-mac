@@ -4,17 +4,43 @@ One script that installs and configures RetroArch on an Apple Silicon Mac so it 
 
 Built for a MacBook Air M4 13" on macOS Tahoe and meant to be run again after every reinstall.
 
-> **Status: in progress.** See the Linear project for what is done and what is next. The full guide lands in `docs/GUIDE.md`.
+How to play (controller, menu, states, shaders, games that do not start): **[docs/GUIDE.md](docs/GUIDE.md)**.
 
-## Quick start
+## Requirements
 
-```sh
-git clone https://github.com/mbarradev-debug/retroarch-arcade-mac.git
-cd retroarch-arcade-mac
-./install.sh
-```
+- A Mac with Apple Silicon (arm64) and macOS; built and tested on a MacBook Air M4 13" with macOS Tahoe.
+- An internet connection during the install (RetroArch, cores, launcher and screenshots are downloaded).
+- An administrator account: `install.sh` asks for the password once.
+- The 8BitDo M30 2.4G, connected by USB-C cable.
+- Nothing else: no Xcode, Command Line Tools, Homebrew or Python. Everything `install.sh` and `tools/smoke-test.sh` use ships with macOS.
 
-`install.sh` asks for your password once and nothing else. It is safe to run again at any time.
+## After reinstalling macOS
+
+1. Copy your games back to `~/ROMs/<SYSTEM>` and your BIOS files to `~/RetroArch-Library/system` (see below).
+2. Download this repository and run the installer. In Terminal:
+
+   ```sh
+   curl -L https://github.com/mbarradev-debug/retroarch-arcade-mac/archive/refs/heads/main.zip -o ~/Downloads/retroarch-arcade-mac.zip
+   cd ~/Downloads && unzip -o retroarch-arcade-mac.zip && cd retroarch-arcade-mac-main
+   ./install.sh
+   ```
+
+   With git installed, `git clone https://github.com/mbarradev-debug/retroarch-arcade-mac.git` works too. On a fresh Mac, `git` asks to install the Command Line Tools first, which `curl` avoids.
+3. Read the summary at the end: it lists what is installed and what is missing (BIOS files, `neogeo.zip`, games that are not MAME 2010 sets).
+4. Optional: `tools/smoke-test.sh` opens every game for a few seconds and tells you which ones do not start and why.
+5. Open **Arcade** from the Dock.
+
+`install.sh` asks for your password once and nothing else. It is safe to run again at any time: run it again after adding games, so they show up in the menu.
+
+## Where to copy games and BIOS
+
+| What | Where |
+|---|---|
+| Arcade games: MAME **0.139** romsets (`.zip`), with the parent sets of clones and the BIOS sets (`neogeo.zip`) in the same folder | `~/ROMs/ARCADE` |
+| Console games | `~/ROMs/<SYSTEM>`: `ATARI2600`, `GBA`, `GENESIS`, `MASTERSYSTEM`, `NES`, `PSX`, `SATURN`, `SNES` |
+| Console BIOS files | `~/RetroArch-Library/system`, file names exactly as in [`config/bios.tsv`](config/bios.tsv) |
+
+The installer checks the BIOS by MD5. PSX needs `scph5500.bin` (JP), `scph5501.bin` (US) or `scph5502.bin` (EU) for games of that region; Saturn needs `sega_101.bin` (JP) or `mpr-17933.bin` (US/EU). The other BIOS files are optional. File extensions accepted per system are in column `extensions` of [`config/systems.tsv`](config/systems.tsv); multi-disc games can use an `.m3u`.
 
 ## Fixed paths
 
@@ -30,7 +56,7 @@ Every run starts clean. `install.sh` quits RetroArch if it is open and removes:
 - `~/Documents/RetroArch` and `~/Library/Application Support/RetroArch`
 - RetroArch's preferences, caches and saved window state in `~/Library`
 - Launchers of earlier setups: `/Applications/RetroArch Arcade.app`, `/Applications/RetroArch CRT.app`
-- Everything in `~/RetroArch-Library` except `system/` (BIOS), `saves/`, `states/`, `screenshots/`, `logs/`, `backup/` and `cores/`
+- Everything in `~/RetroArch-Library` except `system/` (BIOS), `saves/`, `states/`, `screenshots/`, `logs/`, `backup/`, `cores/` and `thumbnails/`
 
 Nothing inside `~/ROMs` is ever removed or changed; missing system folders are created.
 
@@ -119,7 +145,7 @@ MAME 2010 is **not** taken from the buildbot: that build has two crashes that ar
 | `docs/` | Design notes and measurements |
 | `launcher/` | Source of Arcade.app (Swift) |
 | `patches/` | Source patches for cores built here (MAME 2010) |
-| `tools/` | Maintainer tools, not run by `install.sh` |
+| `tools/` | Tools not run by `install.sh`: `smoke-test.sh` (does every game start?) and maintainer tools |
 
 ## What this repository never contains
 
