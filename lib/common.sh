@@ -77,6 +77,9 @@ sudo_once() {
   local parent=$$
   ( while kill -0 "$parent" 2>/dev/null; do sudo -n true 2>/dev/null; sleep 30; done ) &
   SUDO_KEEPALIVE_PID=$!
+  # Without disown, bash 3.2 prints "Terminated: 15 ( while kill -0 ..." when the EXIT trap
+  # stops the loop, as the last line of every install.
+  disown "$SUDO_KEEPALIVE_PID" 2>/dev/null || true
   ok "sudo ready"
 }
 

@@ -43,7 +43,10 @@ log "install.sh again"
 
 log "Open Arcade.app once (native resolution), then quit"
 open -a /Applications/Arcade.app; sleep 12
-osascript -e 'tell application "RetroArch" to quit' >/dev/null 2>&1; sleep 4
+# Quit normally; if RetroArch does not answer the Apple Event within 10 seconds (no
+# Automation permission yet, or a VM), stop it so smoke-test.sh can open it per game.
+osascript -e 'with timeout of 10 seconds' -e 'tell application "RetroArch" to quit' -e 'end timeout' >/dev/null 2>&1; sleep 4
+pkill -x RetroArch 2>/dev/null; pkill -x Arcade 2>/dev/null; sleep 2
 
 log "tools/verify.sh"
 tools/verify.sh 2>&1 | tee "$OUT/verify.txt"; echo "exit=${PIPESTATUS[0]}" | tee -a "$OUT/steps.txt"
