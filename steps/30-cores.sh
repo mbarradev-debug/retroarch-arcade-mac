@@ -60,10 +60,11 @@ install_core_zip() {
   lock_set "$core" "$source" "$(sha256_of "$CORES_DIR/${core}_libretro.dylib")"
 }
 
-# Unique cores in systems.tsv order.
+# Unique cores in systems.tsv order. ${cores[*]-}: macOS's bash 3.2 treats an empty array as
+# unset under set -u.
 cores=()
 while IFS= read -r core; do
-  [[ " ${cores[*]} " == *" $core "* ]] || cores+=("$core")
+  [[ " ${cores[*]-} " == *" $core "* ]] || cores+=("$core")
 done < <(systems_rows | cut -f2)
 
 for core in "${cores[@]}"; do

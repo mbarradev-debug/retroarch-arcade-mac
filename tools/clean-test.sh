@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Clean-install test, run inside a NEW macOS user account (the closest thing to a format).
 #
 # Downloads the repository like the README says (no git), then:

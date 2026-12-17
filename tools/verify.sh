@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Verify that this Mac is set up exactly as install.sh leaves it. Read-only.
 #
 #   tools/verify.sh

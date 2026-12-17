@@ -43,7 +43,7 @@ while IFS= read -r system; do
 
   note=""; has_games "$system" || note=" (no $system games yet)"
   if [[ ${#ok_files[@]} -eq 0 ]]; then
-    summary_missing "BIOS $system missing$note: $(IFS=,; echo "${missing[*]}" | sed 's/,/, /g') → ~/RetroArch-Library/system"
+    summary_missing "BIOS $system missing$note: $(IFS=,; echo "${missing[*]-}" | sed 's/,/, /g') → ~/RetroArch-Library/system"
   elif [[ ${#missing[@]} -gt 0 ]]; then
     summary_ok "BIOS $system: ${ok_files[*]}"
     summary_missing "BIOS $system: games of other regions need $(IFS=,; echo "${missing[*]}" | sed 's/,/, /g')"
