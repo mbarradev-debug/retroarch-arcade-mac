@@ -23,6 +23,17 @@ cd retroarch-arcade-mac
 | `~/ROMs/<SYSTEM>` | Your games, one uppercase folder per system. The scripts never delete or change anything here. |
 | `~/RetroArch-Library` | RetroArch config, BIOS (`system/`), saves, states, screenshots, thumbnails and logs. |
 
+## What install.sh removes
+
+Every run starts clean. `install.sh` quits RetroArch if it is open and removes:
+
+- `~/Documents/RetroArch` and `~/Library/Application Support/RetroArch`
+- RetroArch's preferences, caches and saved window state in `~/Library`
+- Launchers of earlier setups: `/Applications/RetroArch Arcade.app`, `/Applications/RetroArch CRT.app`
+- Everything in `~/RetroArch-Library` except `system/` (BIOS), `saves/`, `states/`, `screenshots/`, `logs/` and `backup/`
+
+Nothing inside `~/ROMs` is ever removed or changed; missing system folders are created.
+
 ## Systems
 
 Systems are listed in [`config/systems.tsv`](config/systems.tsv), one row each. To add a system, add a row and run `install.sh` again.
