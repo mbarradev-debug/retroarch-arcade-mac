@@ -1,0 +1,29 @@
+# Never commit games, BIOS, disc images or personal data.
+*.zip
+*.7z
+*.rar
+*.chd
+*.cue
+*.bin
+*.iso
+*.img
+*.pbp
+*.m3u
+*.sfc
+*.smc
+*.nes
+*.gba
+*.gen
+*.smd
+*.sms
+*.a26
+*.rom
+*.srm
+*.sav
+*.state*
+*.dylib
+*.dmg
+
+# Local build output and caches
+/build/
+.DS_Store

@@ -1,0 +1,12 @@
+name: lint
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  shellcheck:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install shellcheck
+      - run: shellcheck -x -P lib -s bash install.sh lib/*.sh steps/*.sh
