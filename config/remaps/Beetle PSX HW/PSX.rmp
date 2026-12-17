@@ -1,7 +1,0 @@
-# PSX: top row Square Triangle R1, bottom row Cross Circle R2; L1 and L2 on the M30 shoulders.
-#   M30 X -> Square, Y -> Triangle, A -> Cross, B -> Circle: as in the autoconfig.
-#   M30 Z (L) -> R1 (11), C (R) -> R2 (13), L (L2) -> L1 (10), R (R2) -> L2 (12).
-input_player1_btn_l = "11"
-input_player1_btn_r = "13"
-input_player1_btn_l2 = "10"
-input_player1_btn_r2 = "12"

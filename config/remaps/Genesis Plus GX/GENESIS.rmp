@@ -1,8 +1,11 @@
 # GENESIS: the M30 is a Mega Drive 6-button pad, so each button is its namesake.
 # Genesis Plus GX reads A=RetroPad Y, B=B, C=A, X=L, Y=X, Z=R, Mode=Select.
-input_player1_btn_b = "1"
-input_player1_btn_a = "0"
-input_player1_btn_r = "8"
+#   M30 X (Y) -> L, Y (X) -> X, Z (R) -> R, A (B) -> Y, B (A) -> B, C (R2) -> A; L and R unused.
 input_player1_btn_y = "10"
 input_player1_btn_x = "9"
-input_player1_btn_l = "11"
+input_player1_btn_r = "11"
+input_player1_btn_b = "1"
+input_player1_btn_a = "0"
+input_player1_btn_r2 = "8"
+input_player1_btn_l = "-1"
+input_player1_btn_l2 = "-1"

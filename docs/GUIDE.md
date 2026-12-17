@@ -14,8 +14,8 @@ How to play with this setup. Everything is done with the 8BitDo M30; no mouse or
 |---|---|
 | A, B (bottom row, left and middle) | B, A |
 | X, Y (top row, left and middle) | Y, X |
-| Z (top right), C (bottom right) | L, R |
-| L, R (shoulders) | L2, R2 |
+| Z (top right), C (bottom right) | R, R2 |
+| L, R (shoulders) | L, L2 |
 | Start, Select | Start, Select |
 
 ## Hotkeys
