@@ -28,3 +28,30 @@ How to play with this setup. Everything is done with the 8BitDo M30; no mouse or
 In the menu: **A** confirms, **B** goes back, the D-pad moves.
 
 To leave a game: Select + Start, then **Close Content**.
+
+## Button layouts
+
+Every layout follows the M30's physical rows: top row **X Y Z**, bottom row **A B C**, shoulders **L R**.
+
+### Arcade (MAME 2010)
+
+| Games | X | Y | Z | A | B | C |
+|---|---|---|---|---|---|---|
+| Capcom CPS1, CPS2, CPS3 (Street Fighter II, Alpha, III…) | Light punch | Medium punch | Heavy punch | Light kick | Medium kick | Heavy kick |
+| Neo Geo (KOF, Samurai Shodown…) | A | C | A+B (dodge) | B | D | C+D (blowback) |
+| Every other game | Button 4 | Button 5 | Button 6 | Button 1 | Button 2 | Button 3 |
+
+Select inserts a coin, Start starts. The layout is chosen by the game's MAME driver, so it also applies to Capcom and Neo Geo games you add later.
+
+### Consoles
+
+| System | Layout |
+|---|---|
+| Genesis, Saturn | 1:1: each M30 button is its namesake (Genesis Mode = Select) |
+| SNES | Top row Y X L, bottom row B A R; L and R also on the shoulders |
+| PlayStation | Top row □ △ R1, bottom row ✕ ○ R2; shoulders L1 and L2 |
+| NES, GBA | B and A on M30 A and B; GBA L and R on the shoulders |
+| Master System | 1 and 2 on M30 A and B |
+| Atari 2600 | Fire on M30 A |
+
+The layouts are RetroArch remap files in `config/remaps/` (one per system folder) and, for arcade, the MAME controller file `config/mame2010/ctrlr/arcade-m30.cfg`. `install.sh` installs them again every time; a change made in the Quick Menu → Controls is not kept.

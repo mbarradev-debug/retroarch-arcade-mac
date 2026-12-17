@@ -1,0 +1,4 @@
+# SNES: top row Y X L, bottom row B A R; the M30 shoulders are L and R too.
+#   M30 X (Y) -> Y, Y (X) -> X, Z (L) -> L, A (B) -> B, B (A) -> A, C (R) -> R: as in the autoconfig.
+input_player1_btn_l2 = "10"
+input_player1_btn_r2 = "11"
