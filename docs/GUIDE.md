@@ -2,6 +2,12 @@
 
 How to play with this setup. Everything is done with the 8BitDo M30; no mouse or keyboard is needed.
 
+## Always open Arcade, never RetroArch
+
+Open **Arcade** from the Dock: `install.sh` puts it there and takes RetroArch out of the Dock. It has RetroArch's icon.
+
+Arcade.app sets the display to one pixel per panel pixel, opens RetroArch, and gives the display back when you quit. If you open RetroArch.app directly, the shaders are drawn at the scaled resolution and look blurry. To play, nothing else changes: the menu, the playlists and the games are the same.
+
 ## The controller: 8BitDo M30 2.4G, always by cable
 
 - Use the **8BitDo M30 2.4G** connected to the Mac **by USB-C cable**. Do not use the 2.4G receiver.
