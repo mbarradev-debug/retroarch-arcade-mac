@@ -6,8 +6,9 @@
 # shellcheck shell=bash
 
 # Folders of ~/RetroArch-Library that survive every run: personal data, plus the downloaded
-# cores (binaries, not configuration; steps/30-cores.sh checks them by SHA-256).
-LIBRARY_KEEP=(system saves states screenshots logs backup cores)
+# cores (binaries, not configuration; steps/30-cores.sh checks them by SHA-256) and the
+# downloaded screenshots (steps/85-thumbnails.sh downloads only new ones and prunes the rest).
+LIBRARY_KEEP=(system saves states screenshots logs backup cores thumbnails)
 # Folders this setup creates in ~/RetroArch-Library.
 LIBRARY_SUBDIRS=(system saves states screenshots logs config playlists thumbnails cache cores)
 

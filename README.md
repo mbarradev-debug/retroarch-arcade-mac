@@ -76,6 +76,10 @@ The configuration is [`config/retroarch.cfg`](config/retroarch.cfg); only the ke
 
 RetroArch creates an empty `~/Documents/RetroArch/playlists/builtin` folder at every start, before reading its configuration. Nothing is written there, and `install.sh` removes it.
 
+## Screenshots
+
+Each game shows a gameplay screenshot (Named_Snaps) beside the list. `steps/85-thumbnails.sh` downloads them from the [libretro-thumbnails](https://github.com/libretro-thumbnails) repositories, only for the games in the playlists, MAME first. When MAME 0.139 and current MAME name a game differently, it uses the same title written differently, preferring the same region; bootlegs and hacks are never used. Images are kept between runs, so a re-run downloads only new ones; games with no screenshot are listed in the summary.
+
 ## Systems
 
 Systems are listed in [`config/systems.tsv`](config/systems.tsv), one row each. To add a system, add a row and run `install.sh` again.
