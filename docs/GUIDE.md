@@ -55,3 +55,34 @@ Select inserts a coin, Start starts. The layout is chosen by the game's MAME dri
 | Atari 2600 | Fire on M30 A |
 
 The layouts are RetroArch remap files in `config/remaps/` (one per system folder) and, for arcade, the MAME controller file `config/mame2010/ctrlr/arcade-m30.cfg`. `install.sh` installs them again every time; a change made in the Quick Menu → Controls is not kept.
+
+## Check that every game starts: `tools/smoke-test.sh`
+
+Run it after copying games and running `install.sh`, with RetroArch closed:
+
+```
+tools/smoke-test.sh               # every playlist
+tools/smoke-test.sh ARCADE SNES   # only these systems
+```
+
+It opens every game in the playlists, one at a time, for about 3 seconds each. Nothing to press: each game closes by itself. The games run in a small muted window, so the screen resolution never changes. 30 games take about 2.5 minutes.
+
+At the end it prints a summary, also saved in `~/RetroArch-Library/logs/smoke-test-<date>.txt`:
+
+- **Start OK:** the game started.
+- **Start, but with wrong files:** the game started, but some files in its zip do not match MAME 2010. MAME runs some games with a bad file, for example a sound ROM, and the game can then misbehave.
+- **Fail:** the game did not start, with the reason from RetroArch's log.
+- **Zips to get:** what to copy into the game's folder.
+  - `+ name.zip` is a zip you do not have.
+  - `~ replace` is a zip you have, but with missing files or wrong CRCs.
+
+For arcade games, the tool checks each zip against MAME 2010's (0.139) own ROM list. It names exactly what is missing:
+
+- **The parent set of a clone.** For example, `sf2cej.zip` (Japan) can take part of its files from `sf2ce.zip`.
+- **The BIOS**, such as `neogeo.zip` for Neo Geo games.
+- **A file missing inside a zip**, or a file with the wrong CRC.
+- **A zip from another MAME version.** MAME 2010 only runs 0.139 romsets.
+
+The first arcade check downloads MAME 2010's ROM list once (43 MB) into the repository's `build/` folder, which is not in git.
+
+Run it again after copying console games: it covers every system with a playlist.
