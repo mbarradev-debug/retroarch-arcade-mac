@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # install.sh: install and configure RetroArch on this Mac in one run.
 #
 # Asks for the sudo password once, then never asks anything else. Safe to run again:
@@ -25,7 +25,7 @@ steps=("$REPO_DIR"/steps/[0-9][0-9]-*.sh)
 shopt -u nullglob
 [[ ${#steps[@]} -gt 0 ]] || warn "No steps found in steps/."
 
-for step in "${steps[@]}"; do
+for step in "${steps[@]+"${steps[@]}"}"; do
   name="$(basename "$step" .sh)"
   section "$name"
   # shellcheck disable=SC1090

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 # Smoke test: open every game in the playlists, one by one, and report which ones start.
 #
 #   tools/smoke-test.sh                 every playlist

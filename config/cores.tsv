@@ -1,0 +1,9 @@
+# Console cores pinned in the GitHub Release "cores-2026-12-17" (steps/30-cores.sh).
+# The buildbot nightly builds of that day, zipped; SHA-256 of each zip.
+stella	9b40278779594d90f15c73e523862ed1af8bb88545d0501fcf9fce4d610f1378
+mgba	b9306c45b81e34a00525a60d770bc045c5df63c8ed66acfed44df4921e14b802
+genesis_plus_gx	25b22b8ac9a2b656b4956915246a0a54d9fc98f6a288ea7d2a33e79833e0f928
+mesen	202cfd4b57218737e2310a4ebda7868199363e5df7d44484c568553dc1f73665
+mednafen_psx_hw	88e87c41045ab9d66981d64f3627a9ef631bc1b2b0d58e50a4d5beb2f20f941c
+mednafen_saturn	66df427f85ab8da7cd1831a275861926feb018b4481d02f5db1fb429c6ba76a4
+bsnes	069cdf1b255cd9c7157f37338513ec46badf7db0d29bf000e806bd8f454a62fa

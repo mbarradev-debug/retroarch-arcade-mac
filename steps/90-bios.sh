@@ -42,11 +42,13 @@ while IFS= read -r system; do
   [[ $required -eq 1 ]] || continue
 
   note=""; has_games "$system" || note=" (no $system games yet)"
+  # "a.bin (JP), b.bin (US)": join with commas, then add the space.
+  missing_list="$(IFS=,; echo "${missing[*]-}")"; missing_list="${missing_list//,/, }"
   if [[ ${#ok_files[@]} -eq 0 ]]; then
-    summary_missing "BIOS $system missing$note: $(IFS=,; echo "${missing[*]}" | sed 's/,/, /g') → ~/RetroArch-Library/system"
+    summary_missing "BIOS $system missing$note: $missing_list → ~/RetroArch-Library/system"
   elif [[ ${#missing[@]} -gt 0 ]]; then
     summary_ok "BIOS $system: ${ok_files[*]}"
-    summary_missing "BIOS $system: games of other regions need $(IFS=,; echo "${missing[*]}" | sed 's/,/, /g')"
+    summary_missing "BIOS $system: games of other regions need $missing_list"
   else
     summary_ok "BIOS $system: ${ok_files[*]}"
   fi

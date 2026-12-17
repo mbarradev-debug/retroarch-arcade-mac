@@ -7,7 +7,7 @@
 # sets are left out. Console games use their file name. ~/ROMs is only read.
 # shellcheck shell=bash
 
-playlist_dir="$LIBRARY_DIR/playlists"
+playlist_dir="${PLAYLIST_OUT_DIR:-$LIBRARY_DIR/playlists}"   # tools/verify.sh writes to a temp folder
 games_tsv="$REPO_DIR/config/mame2010/games.tsv"
 mkdir -p "$playlist_dir"
 

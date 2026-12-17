@@ -10,7 +10,7 @@ How to play (controller, menu, states, shaders, games that do not start): **[doc
 
 - A Mac with Apple Silicon (arm64) and macOS; built and tested on a MacBook Air M4 13" with macOS Tahoe.
 - An internet connection during the install (RetroArch, cores, launcher and screenshots are downloaded).
-- An administrator account: `install.sh` asks for the password once.
+- An administrator account: `install.sh` asks for the password once. A Standard account is rejected before anything changes.
 - The 8BitDo M30 2.4G, connected by USB-C cable.
 - Nothing else: no Xcode, Command Line Tools, Homebrew or Python. Everything `install.sh` and `tools/smoke-test.sh` use ships with macOS.
 
@@ -27,7 +27,7 @@ How to play (controller, menu, states, shaders, games that do not start): **[doc
 
    With git installed, `git clone https://github.com/mbarradev-debug/retroarch-arcade-mac.git` works too. On a fresh Mac, `git` asks to install the Command Line Tools first, which `curl` avoids.
 3. Read the summary at the end: it lists what is installed and what is missing (BIOS files, `neogeo.zip`, games that are not MAME 2010 sets).
-4. Optional: `tools/smoke-test.sh` opens every game for a few seconds and tells you which ones do not start and why.
+4. Optional: `tools/verify.sh` checks that everything is set up as expected (Dock, resolution, shaders, controller, layouts, cores, playlists, screenshots, no history), and `tools/smoke-test.sh` opens every game for a few seconds and tells you which ones do not start and why.
 5. Open **Arcade** from the Dock.
 
 `install.sh` asks for your password once and nothing else. It is safe to run again at any time: run it again after adding games, so they show up in the menu.
@@ -123,7 +123,7 @@ Systems are listed in [`config/systems.tsv`](config/systems.tsv), one row each. 
 | GBA | mGBA | Accurate and light. |
 | ATARI2600 | Stella | The reference Atari 2600 emulator. |
 
-Cores are installed to `~/RetroArch-Library/cores` from the libretro buildbot (arm64) and kept between runs. To update them: `RA_UPDATE_CORES=1 ./install.sh`.
+Cores are installed to `~/RetroArch-Library/cores` and kept between runs. The console cores are the libretro buildbot's arm64 builds of 2026-12-17, pinned in this repository's [`cores-2026-12-17`](https://github.com/mbarradev-debug/retroarch-arcade-mac/releases/tag/cores-2026-12-17) release and checked by SHA-256 ([`config/cores.tsv`](config/cores.tsv)), so every reinstall gets exactly the same builds. The buildbot itself only serves nightly builds that change every day; `RA_UPDATE_CORES=1 ./install.sh` installs those instead.
 
 ### Arcade rule: MAME 2010 only
 
@@ -145,7 +145,7 @@ MAME 2010 is **not** taken from the buildbot: that build has two crashes that ar
 | `docs/` | Design notes and measurements |
 | `launcher/` | Source of Arcade.app (Swift) |
 | `patches/` | Source patches for cores built here (MAME 2010) |
-| `tools/` | Tools not run by `install.sh`: `smoke-test.sh` (does every game start?) and maintainer tools |
+| `tools/` | Tools not run by `install.sh`: `verify.sh` (is everything set up?), `smoke-test.sh` (does every game start?), `clean-test.sh` (install test in a new macOS account) and maintainer tools |
 
 ## What this repository never contains
 

@@ -70,10 +70,16 @@ sudo_once() {
     warn "RA_INSTALL_NO_SUDO=1: running without sudo."
     return 0
   fi
+  # A Standard account cannot use sudo at all: say so before sudo prints "may not run sudo".
+  grep -qx admin <<< "$(id -Gn | tr ' ' '\n')" \
+    || die "$(id -un) is not an administrator. Run install.sh from an administrator account, or make this one an administrator in System Settings > Users & Groups."
   sudo -v || die "The administrator password is needed."
   local parent=$$
   ( while kill -0 "$parent" 2>/dev/null; do sudo -n true 2>/dev/null; sleep 30; done ) &
   SUDO_KEEPALIVE_PID=$!
+  # Without disown, bash 3.2 prints "Terminated: 15 ( while kill -0 ..." when the EXIT trap
+  # stops the loop, as the last line of every install.
+  disown "$SUDO_KEEPALIVE_PID" 2>/dev/null || true
   ok "sudo ready"
 }
 
@@ -110,5 +116,14 @@ download() {
 }
 
 sha256_of() { shasum -a 256 "$1" | cut -d' ' -f1; }
+
+# True if a Mach-O file (thin or universal) contains arm64 code. Uses file(1), which ships
+# with macOS: lipo is only a stub until the Command Line Tools are installed, and on a fresh
+# Mac it fails and opens the dialog to install them.
+has_arm64() {
+  local desc
+  desc="$(file -b "$1" 2>/dev/null)" || return 1
+  [[ "$desc" =~ (^|[^[:alnum:]])arm64($|[^[:alnum:]]) ]]
+}
 
 retroarch_running() { pgrep -xq RetroArch; }
