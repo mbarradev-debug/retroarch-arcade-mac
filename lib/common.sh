@@ -48,6 +48,9 @@ print_summary() {
 # Everything printed from here on also goes to a dated log in ~/RetroArch-Library/logs.
 start_log() {
   mkdir -p "$LOG_DIR"
+  # Keep the 10 most recent install logs.
+  find "$LOG_DIR" -maxdepth 1 -name 'install-*.log' -print0 2>/dev/null \
+    | xargs -0 ls -1t 2>/dev/null | tail -n +10 | while IFS= read -r old; do rm -f "$old"; done
   LOG_FILE="$LOG_DIR/install-$(date +%Y%m%d-%H%M%S).log"
   SUMMARY_FILE="$(mktemp -t retroarch-install-summary)"
   export LOG_FILE SUMMARY_FILE

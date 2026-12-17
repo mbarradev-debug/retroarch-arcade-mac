@@ -34,6 +34,16 @@ Every run starts clean. `install.sh` quits RetroArch if it is open and removes:
 
 Nothing inside `~/ROMs` is ever removed or changed; missing system folders are created.
 
+## Playing: open Arcade.app
+
+Open **Arcade** (`/Applications/Arcade.app`, RetroArch's icon), not RetroArch.app.
+
+The MacBook Air panel is 2560 × 1664 pixels, but macOS runs it in a scaled mode (for example 1710 × 1112 points, drawn at 3420 × 2224 and shrunk to fit). That resampling smears CRT scanlines and the phosphor mask. Arcade.app switches the built-in display to 1280 × 832 HiDPI, which is exactly 2560 × 1664 pixels, opens RetroArch, and gives the display back when RetroArch quits. RetroArch then renders at **2560 × 1606**: the full panel width and the full height below the notch.
+
+The switch is made with `kCGConfigureForAppOnly`, so macOS restores your mode whenever the launcher ends: normal quit, crash, force quit or logout. It is never saved. If RetroArch is already open, Arcade.app just brings it to the front. Log: `~/RetroArch-Library/logs/arcade-launcher.log`.
+
+The launcher's source is in `launcher/`; `tools/build-launcher.sh` builds it and the result is published as a [GitHub Release](https://github.com/mbarradev-debug/retroarch-arcade-mac/releases) asset that `install.sh` downloads and checks by SHA-256.
+
 ## Menu
 
 The menu driver is **Ozone**: a sidebar with one tab per system playlist plus Settings, a clean list, and one gameplay screenshot beside it. XMB scrolls sideways and is busier; RGUI is a low-resolution menu that looks rough on a Retina panel.
@@ -79,6 +89,7 @@ MAME 2010 is **not** taken from the buildbot: that build has two crashes that ar
 | `lib/common.sh` | Shared helpers: logging, sudo, summary, `systems.tsv` access |
 | `steps/` | One file per install step, run in file-name order |
 | `config/` | Data the steps read |
+| `launcher/` | Source of Arcade.app (Swift) |
 | `patches/` | Source patches for cores built here (MAME 2010) |
 | `tools/` | Maintainer tools, not run by `install.sh` |
 
