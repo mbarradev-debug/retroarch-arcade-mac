@@ -8,7 +8,7 @@ How to play with this setup. Everything is done with the 8BitDo M30; no mouse or
 - By cable this model always works in **X-input mode**: macOS sees it as a generic Xbox controller named "Controller". There is no other mode to choose and no button combination is needed: plug it in and turn it on.
 - The profile in `config/autoconfig/8BitDo_M30_2.4G_mfi.cfg` was measured in exactly this mode. A different connection (receiver, Bluetooth model, another mode) can report different buttons, and then the mapping would not match.
 - In this mode the M30 sends its D-pad as a left stick. The profile accepts both, so the D-pad works either way. On the controller, **Select + Up** makes the D-pad a real D-pad and **Select + Left** makes it a left stick; both are fine.
-- The **Heart** button is taken by macOS and never reaches RetroArch. In **System Settings → Game Controllers → Controller**, set **"Press Home Button to Open"** to **None**, so it does not open the Games app in the middle of a game.
+- The **Heart** button is taken by macOS and never reaches RetroArch; it is not used. Optional: if pressing it opens the Games app, go to **System Settings → Game Controllers → Controller Shortcuts** and turn off **"Enable controller shortcuts"**.
 
 | M30 | RetroArch (RetroPad) |
 |---|---|
