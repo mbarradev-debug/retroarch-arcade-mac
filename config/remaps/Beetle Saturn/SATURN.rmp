@@ -1,0 +1,7 @@
+# SATURN: the M30 is a Saturn-style pad, so each button is its namesake.
+# Beetle Saturn reads Z=RetroPad L, C=R, L=L2, R=R2 (A, B, X, Y already match the autoconfig).
+#   M30 Z (R) -> L (10), C (R2) -> R (11), L (L) -> L2 (12), R (L2) -> R2 (13).
+input_player1_btn_r = "10"
+input_player1_btn_r2 = "11"
+input_player1_btn_l = "12"
+input_player1_btn_l2 = "13"

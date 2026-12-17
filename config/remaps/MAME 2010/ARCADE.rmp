@@ -1,0 +1,15 @@
+# ARCADE: each M30 button becomes one fixed MAME joystick button. The per-board layouts
+# (CPS 6-button, Neo Geo with macros, generic) live in config/mame2010/ctrlr/arcade-m30.cfg.
+#   M30 (autoconfig RetroPad)  ->  RetroPad sent  ->  MAME 2010 joystick button
+#   X (Y)  -> A (8)   -> 1       A (B)  -> Y (1)  -> 4
+#   Y (X)  -> B (0)   -> 2       B (A)  -> L (10) -> 5
+#   Z (R)  -> X (9)   -> 3       C (R2) -> R (11) -> 6
+#   L (L)  -> L2 (12) -> 7       R (L2): unused
+input_player1_btn_y = "8"
+input_player1_btn_x = "0"
+input_player1_btn_r = "9"
+input_player1_btn_b = "1"
+input_player1_btn_a = "10"
+input_player1_btn_r2 = "11"
+input_player1_btn_l = "12"
+input_player1_btn_l2 = "-1"
