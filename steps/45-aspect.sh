@@ -30,7 +30,7 @@ cfg_set() {
   mv "$tmp" "$file"
 }
 
-while IFS=$'\t' read -r system _core core_name _db aspect _ext; do
+while IFS=$'\t' read -r system _core core_name _db aspect _ext _shader; do
   override="$LIBRARY_DIR/config/$core_name/$system.cfg"
   mkdir -p "$(dirname "$override")"
   cfg_set "$override" video_scale_integer "false"

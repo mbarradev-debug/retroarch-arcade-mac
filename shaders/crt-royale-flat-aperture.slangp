@@ -1,0 +1,12 @@
+#reference "../shaders_slang/crt/crt-royale.slangp"
+# Default shader for every TV and arcade system (chosen in DBO-1404, see docs/shaders.md):
+# CRT-Royale, flat (no curvature), aperture grille mask (Trinitron style), scanlines,
+# brightness raised to make up for the mask's darkening.
+geom_mode_runtime = "0.000000"
+mask_type = "0.000000"
+mask_triad_size_desired = "3.000000"
+levels_contrast = "1.150000"
+bloom_excess = "0.100000"
+halation_weight = "0.000000"
+diffusion_weight = "0.075000"
+border_size = "0.000000"
