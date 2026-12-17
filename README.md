@@ -62,6 +62,10 @@ Every TV and arcade system uses **CRT-Royale**, flat, with an aperture grille ma
 
 The preset per system is column `shader` of `config/systems.tsv`; `steps/60-shaders.sh` writes it as a content-directory preset.
 
+## Controller
+
+The 8BitDo M30 2.4G, always **by USB-C cable** (no receiver), where it works as a generic Xbox (X-input) controller. Its profile was measured button by button (`tools/m30-probe.swift`) and replaces RetroArch's generic one. **Select + Start** opens the menu. Details and the button table: [docs/GUIDE.md](docs/GUIDE.md).
+
 ## Menu
 
 The menu driver is **Ozone**: a sidebar with one tab per system playlist plus Settings, a clean list, and one gameplay screenshot beside it. XMB scrolls sideways and is busier; RGUI is a low-resolution menu that looks rough on a Retina panel.
