@@ -1,0 +1,21 @@
+# One row per system. This file is the single source of truth: to add a system, add a row
+# and run install.sh again. Columns are separated by TABs.
+#
+#   system      folder name under ~/ROMs (uppercase)
+#   core        libretro core file name without _libretro.dylib (arm64 macOS buildbot)
+#   core_name   library name the core reports; RetroArch uses it for override/remap folders
+#   database    libretro database name: playlist name and libretro-thumbnails repository
+#   aspect      core (core-provided, for arcade 4:3 and 3:4), 4:3 or 3:2
+#   extensions  file extensions scanned into the playlist, separated by |
+#
+# ARCADE must stay on mame2010 (MAME 0.139, the romset version). No other arcade core.
+system	core	core_name	database	aspect	extensions
+ARCADE	mame2010	MAME 2010	MAME	core	zip
+ATARI2600	stella	Stella	Atari - 2600	4:3	a26|bin|zip
+GBA	mgba	mGBA	Nintendo - Game Boy Advance	3:2	gba|zip
+GENESIS	genesis_plus_gx	Genesis Plus GX	Sega - Mega Drive - Genesis	4:3	md|gen|smd|bin|zip
+MASTERSYSTEM	genesis_plus_gx	Genesis Plus GX	Sega - Master System - Mark III	4:3	sms|zip
+NES	mesen	Mesen	Nintendo - Nintendo Entertainment System	4:3	nes|zip
+PSX	mednafen_psx_hw	Beetle PSX HW	Sony - PlayStation	4:3	cue|chd|pbp|m3u
+SATURN	mednafen_saturn	Beetle Saturn	Sega - Saturn	4:3	cue|chd|m3u
+SNES	bsnes	bsnes	Nintendo - Super Nintendo Entertainment System	4:3	sfc|smc|zip
