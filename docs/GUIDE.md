@@ -44,7 +44,7 @@ Every layout follows the M30's physical rows: top row **X Y Z**, bottom row **A 
 | Games | X | Y | Z | A | B | C |
 |---|---|---|---|---|---|---|
 | Capcom CPS1, CPS2, CPS3 (Street Fighter II, Alpha, III…) | Light punch | Medium punch | Heavy punch | Light kick | Medium kick | Heavy kick |
-| Neo Geo (KOF, Samurai Shodown…) | A | C | A+B (dodge) | B | D | C+D (blowback) |
+| Neo Geo (KOF, Samurai Shodown…) | B | C | D | A | A+B (dodge) | C+D (blowback) |
 | Every other game | Button 4 | Button 5 | Button 6 | Button 1 | Button 2 | Button 3 |
 
 Select inserts a coin, Start starts. The layout is chosen by the game's MAME driver, so it also applies to Capcom and Neo Geo games you add later.

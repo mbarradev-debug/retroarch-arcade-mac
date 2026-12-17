@@ -22,4 +22,4 @@ mkdir -p "$mame_dir/ctrlr" "$mame_dir/ini"
 cp -f "$REPO_DIR"/config/mame2010/ctrlr/*.cfg "$mame_dir/ctrlr/"
 cp -f "$REPO_DIR"/config/mame2010/ini/*.ini "$mame_dir/ini/"
 
-summary_ok "Button layouts: $count remaps; MAME CPS 6-button, Neo Geo Capcom style with macros"
+summary_ok "Button layouts: $count remaps; MAME CPS 6-button, Neo Geo MVS arc with macros"
