@@ -34,6 +34,16 @@ Every run starts clean. `install.sh` quits RetroArch if it is open and removes:
 
 Nothing inside `~/ROMs` is ever removed or changed; missing system folders are created.
 
+## Menu
+
+The menu driver is **Ozone**: a sidebar with one tab per system playlist plus Settings, a clean list, and one gameplay screenshot beside it. XMB scrolls sideways and is busier; RGUI is a low-resolution menu that looks rough on a Retina panel.
+
+Everything that is not used is hidden: History, Favorites, Images, Music, Video, Netplay, Explore, Import Content, Load Core, Load Content, Online Updater, Information, Configuration, Help and Restart. RetroArch keeps no history (`history_list_enable = false`) and no play-time logs.
+
+The configuration is [`config/retroarch.cfg`](config/retroarch.cfg); only the keys listed there are set. It is installed to `~/RetroArch-Library/config/retroarch.cfg` (RetroArch's own `config` folder is a link to it) and RetroArch does not rewrite it on exit: change the file in the repository and run `install.sh` again.
+
+RetroArch creates an empty `~/Documents/RetroArch/playlists/builtin` folder at every start, before reading its configuration. Nothing is written there, and `install.sh` removes it.
+
 ## Systems
 
 Systems are listed in [`config/systems.tsv`](config/systems.tsv), one row each. To add a system, add a row and run `install.sh` again.
