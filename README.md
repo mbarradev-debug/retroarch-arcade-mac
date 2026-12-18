@@ -48,6 +48,7 @@ The installer checks the BIOS by MD5. PSX needs `scph5500.bin` (JP), `scph5501.b
 |---|---|
 | `~/ROMs/<SYSTEM>` | Your games, one uppercase folder per system. The scripts never delete or change anything here. |
 | `~/RetroArch-Library` | RetroArch config, BIOS (`system/`), saves, states, screenshots, thumbnails and logs. |
+| `~/RetroArch-Backup/<date>` | Copies of your BIOS, saves, states and screenshots made by `tools/uninstall.sh`. Never deleted by the scripts. |
 
 ## What install.sh removes
 
@@ -59,6 +60,24 @@ Every run starts clean. `install.sh` quits RetroArch if it is open and removes:
 - Everything in `~/RetroArch-Library` except `system/` (BIOS), `saves/`, `states/`, `screenshots/`, `logs/`, `backup/`, `cores/` and `thumbnails/`
 
 Nothing inside `~/ROMs` is ever removed or changed; missing system folders are created.
+
+## Uninstall
+
+`tools/uninstall.sh` removes everything `install.sh` installs, as if it had never been installed:
+
+- `/Applications/RetroArch.app` and `/Applications/Arcade.app` (and launchers of earlier setups)
+- `~/RetroArch-Library`: configuration, cores, playlists, screenshots for the menu, logs
+- `~/Library/Application Support/RetroArch` (shaders, the M30 profile, assets) and `~/Documents/RetroArch`
+- RetroArch's and Arcade's preferences, caches and saved window state in `~/Library`
+- Arcade and RetroArch from the Dock
+
+It shows that list and asks once (type `yes`). Before removing anything it copies your BIOS (`system/`), `saves/`, `states/`, `screenshots/` and `backup/` to `~/RetroArch-Backup/<date>` and checks the copy; the next `install.sh` restores the newest backup without overwriting files (step `15-restore`). It never touches `~/ROMs`, the backups, RetroArch's iCloud Drive folder (macOS manages it, and removing it would sync to iCloud), Homebrew, other apps or other user accounts.
+
+```sh
+tools/uninstall.sh --dry-run   # only show what it would remove
+tools/uninstall.sh             # remove, after one confirmation
+./install.sh                   # install again: restores the backup
+```
 
 ## Playing: open Arcade.app
 
@@ -145,7 +164,7 @@ MAME 2010 is **not** taken from the buildbot: that build has two crashes that ar
 | `docs/` | Design notes and measurements |
 | `launcher/` | Source of Arcade.app (Swift) |
 | `patches/` | Source patches for cores built here (MAME 2010) |
-| `tools/` | Tools not run by `install.sh`: `verify.sh` (is everything set up?), `smoke-test.sh` (does every game start?), `clean-test.sh` (install test in a new macOS account) and maintainer tools |
+| `tools/` | Tools not run by `install.sh`: `verify.sh` (is everything set up?), `smoke-test.sh` (does every game start?), `uninstall.sh` (remove the setup, keeping a backup of your data), `clean-test.sh` (install test in a new macOS account) and maintainer tools |
 
 ## What this repository never contains
 

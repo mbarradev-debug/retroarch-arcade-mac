@@ -125,6 +125,16 @@ The first arcade check downloads MAME 2010's ROM list once (43 MB) into the repo
 
 Run it again after copying console games: it covers every system with a playlist.
 
+## Uninstall and install again
+
+To start from scratch without formatting, close RetroArch and run in Terminal, from the repository folder:
+
+```sh
+tools/uninstall.sh
+```
+
+It lists what it will remove and what it keeps, and asks once: type `yes`. Your games in `~/ROMs` are never touched. Your BIOS, saves, states and screenshots are copied to `~/RetroArch-Backup/<date>` first. Run `./install.sh` to install again: it puts that copy back. To see the list without removing anything, run `tools/uninstall.sh --dry-run`.
+
 ## When a MAME game does not start
 
 MAME 2010 is MAME **0.139**, and it only runs romsets made for that version. A game that does not start almost always has a missing or wrong file. To find out which:
