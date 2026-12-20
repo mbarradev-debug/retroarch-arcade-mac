@@ -9,14 +9,15 @@
 # latest nightly builds instead.
 #
 # mame2010 comes from this repository's GitHub Release, not from the buildbot: the buildbot
-# build crashes in CPS1/CPS2 games and on quit (see tools/build-mame2010.sh). The asset is
-# built once with tools/build-mame2010.sh, so install.sh never needs a compiler.
+# build crashes in CPS1/CPS2 games and on quit, and Neo Geo games click on start (see
+# tools/build-mame2010.sh). The asset is built once with tools/build-mame2010.sh, so
+# install.sh never needs a compiler.
 # shellcheck shell=bash
 
 BUILDBOT_CORES_URL="https://buildbot.libretro.com/nightly/apple/osx/arm64/latest"
 MAME2010_ASSET="mame2010_libretro-5e05495-patched-arm64.dylib.zip"
-MAME2010_SHA256="b44716a01ef7e6fa2c533004e58bf06aea08600c20982b8f64a66259e574fb80"
-MAME2010_URL="https://github.com/mbarradev-debug/retroarch-arcade-mac/releases/download/mame2010-5e05495-patched/${MAME2010_ASSET}"
+MAME2010_SHA256="068bfc83b1bfd0af4a3735cc35d450c8796937284ab755ad759570a482b17215"
+MAME2010_URL="https://github.com/mbarradev-debug/retroarch-arcade-mac/releases/download/mame2010-5e05495-patched-r2/${MAME2010_ASSET}"
 
 PINNED_CORES_URL="https://github.com/mbarradev-debug/retroarch-arcade-mac/releases/download/cores-2026-12-17"
 PINNED_TSV="$REPO_DIR/config/cores.tsv"

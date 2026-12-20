@@ -1,0 +1,26 @@
+diff --git a/src/emu/streams.c b/src/emu/streams.c
+index 0899ab2..8075fac 100644
+--- a/src/emu/streams.c
++++ b/src/emu/streams.c
+@@ -781,7 +781,9 @@ static void allocate_resample_buffers(running_machine *machine, sound_stream *st
+ 		for (inputnum = 0; inputnum < stream->inputs; inputnum++)
+ 		{
+ 			stream_input *input = &stream->input[inputnum];
+-			stream_sample_t *newbuffer = auto_alloc_array(machine, stream_sample_t, stream->resample_bufalloc);
++			/* zeroed: the first mix read one sample that was never written, and its garbage
++			   was clamped to full scale (a click when Neo Geo games start) */
++			stream_sample_t *newbuffer = auto_alloc_array_clear(machine, stream_sample_t, stream->resample_bufalloc);
+ 			memcpy(newbuffer, input->resample, oldsize * sizeof(stream_sample_t));
+ 			auto_free(machine, input->resample);
+ 			input->resample = newbuffer;
+@@ -814,7 +816,9 @@ static void allocate_output_buffers(running_machine *machine, sound_stream *stre
+ 		for (outputnum = 0; outputnum < stream->outputs; outputnum++)
+ 		{
+ 			stream_output *output = &stream->output[outputnum];
+-			stream_sample_t *newbuffer = auto_alloc_array(machine, stream_sample_t, stream->output_bufalloc);
++			/* zeroed: the first mix read one sample that was never written, and its garbage
++			   was clamped to full scale (a click when Neo Geo games start) */
++			stream_sample_t *newbuffer = auto_alloc_array_clear(machine, stream_sample_t, stream->output_bufalloc);
+ 			memcpy(newbuffer, output->buffer, oldsize * sizeof(stream_sample_t));
+ 			auto_free(machine, output->buffer);
+ 			output->buffer = newbuffer;
