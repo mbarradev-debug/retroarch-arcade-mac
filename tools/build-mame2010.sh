@@ -11,6 +11,9 @@
 #         ran in exit()/dlclose() and freed machine_config objects that were no longer valid.
 #   0002  CPS1/CPS2 games crash in cps_tm_draw_instance with a NULL destination bitmap
 #         (libretro/mame2010-libretro#177).
+# and one audio fix:
+#   0003  Neo Geo games clicked on start: new sound stream buffers were not zeroed, and the first
+#         mix clamped one sample of garbage to full scale.
 # Pinned commit: 5e05495 is the last upstream commit that compiles on macOS. 6596f32 renamed
 # path_default_slash() in the vendored libretro-common without updating retromain.c. The two
 # later commits only swap SHA-1 and CHD code; CPS and Neo Geo sets use neither.
