@@ -58,11 +58,11 @@ States are kept in `~/RetroArch-Library/states` and survive every `install.sh` r
 
 ## Changing the shader
 
-Every system already has its shader: CRT-Royale (TV and arcade) or the LCD grid (GBA). To try something else during a game:
+Every system already has its shader: CRT-Royale with a slot mask (arcade), CRT-Royale with an aperture grille (TV) or the LCD grid (GBA). To try something else during a game:
 
 1. **Select + Start → Shaders**.
 2. **Video Shaders** (*Shaders de vídeo*) turns the shader on or off.
-3. **Load Preset** (*Cargar preajuste*) opens the shader folders. This setup's presets are in `arcade/`: `crt-royale-flat-aperture.slangp`, `gba-lcd-grid.slangp`, and alternatives in `arcade/candidates/`. RetroArch's own shaders are in `shaders_slang/`.
+3. **Load Preset** (*Cargar preajuste*) opens the shader folders. This setup's presets are in `arcade/`: `crt-royale-flat-slot.slangp`, `crt-royale-flat-aperture.slangp`, `gba-lcd-grid.slangp`, and alternatives in `arcade/candidates/`. RetroArch's own shaders are in `shaders_slang/`.
 4. **Resume** (*Reanudar*) to see it in the game.
 
 The change lasts until you close the game: RetroArch does not save it. To change a system's shader for good, set column `shader` of `config/systems.tsv` to a preset in `shaders/` and run `install.sh` again. [docs/shaders.md](shaders.md) compares the options.

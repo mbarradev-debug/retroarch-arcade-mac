@@ -11,7 +11,7 @@
 #
 # ARCADE must stay on mame2010 (MAME 0.139, the romset version). No other arcade core.
 system	core	core_name	database	aspect	extensions	shader
-ARCADE	mame2010	MAME 2010	MAME	core	zip	crt-royale-flat-aperture.slangp
+ARCADE	mame2010	MAME 2010	MAME	core	zip	crt-royale-flat-slot.slangp
 ATARI2600	stella	Stella	Atari - 2600	4:3	a26|bin|zip	crt-royale-flat-aperture.slangp
 GBA	mgba	mGBA	Nintendo - Game Boy Advance	3:2	gba|zip	gba-lcd-grid.slangp
 GENESIS	genesis_plus_gx	Genesis Plus GX	Sega - Mega Drive - Genesis	4:3	md|gen|smd|bin|zip	crt-royale-flat-aperture.slangp

@@ -1,0 +1,6 @@
+#reference "../shaders_slang/crt/crt-royale.slangp"
+# ARCADE (chosen in DBO-1417, see docs/shaders.md): CRT-Royale, flat (no curvature), slot mask,
+# as in Japanese arcade cabinet monitors. Every other value is Royale's default. Pinned here so a
+# change of the shader's defaults does not change the look.
+geom_mode_runtime = "0.000000"
+mask_type = "1.000000"

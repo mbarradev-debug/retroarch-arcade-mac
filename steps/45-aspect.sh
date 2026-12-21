@@ -7,6 +7,8 @@
 #   4:3, 3:2, 3:4, 8:7  a fixed aspect
 # Scaling is not integer, so the picture always uses the full height of the screen
 # (1606 pixels below the notch) and black bars only appear at the sides.
+# A system with a file config/overrides/<core name>/<SYSTEM>.cfg gets its keys on top: ARCADE
+# uses it for vertical integer scaling, frame delay and audio latency (DBO-1417).
 # shellcheck shell=bash
 
 aspect_index() {
@@ -35,7 +37,17 @@ while IFS=$'\t' read -r system _core core_name _db aspect _ext _shader; do
   mkdir -p "$(dirname "$override")"
   cfg_set "$override" video_scale_integer "false"
   cfg_set "$override" aspect_ratio_index "$(aspect_index "$aspect")"
-  info "$system: aspect $aspect, full height ($core_name/$system.cfg)"
+  extra="$REPO_DIR/config/overrides/$core_name/$system.cfg"
+  if [[ -f "$extra" ]]; then
+    # Per-system extras (config/overrides/<core name>/<SYSTEM>.cfg) win over the defaults above.
+    while IFS= read -r line; do
+      [[ "$line" =~ ^([a-z0-9_]+)\ =\ \"(.*)\"$ ]] || continue
+      cfg_set "$override" "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+    done < "$extra"
+    info "$system: aspect $aspect, plus config/overrides/$core_name/$system.cfg"
+  else
+    info "$system: aspect $aspect, full height ($core_name/$system.cfg)"
+  fi
 done < <(systems_rows)
 
-summary_ok "Aspect: original ratio per system, full screen height, side bars only"
+summary_ok "Aspect: original ratio per system, side bars only (ARCADE: vertical integer scale, frame delay 8 ms)"

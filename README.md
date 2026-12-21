@@ -91,19 +91,21 @@ The launcher's source is in `launcher/`; `tools/build-launcher.sh` builds it and
 
 ## Picture size
 
-Every game keeps its original shape and always fills the full screen height (1606 pixels below the notch); black bars only appear at the sides. Scaling is not integer.
+Every game keeps its original shape. Console games fill the full screen height (1606 pixels below the notch), with black bars only at the sides; their scaling is not integer.
+
+Arcade games use **integer scaling on the vertical axis**: the height is the largest whole multiple of the game's lines that fits, so every scanline has the same height. A CPS1/2/3 game (224 lines) is drawn 7 × = 1568 lines tall, which leaves a thin black band at the top and bottom. The width follows MAME's aspect.
 
 | Systems | Aspect | On screen |
 |---|---|---|
-| ARCADE | From MAME: 4:3 horizontal, 3:4 vertical | 2141 × 1606 or 1205 × 1606 |
+| ARCADE | From MAME: 4:3 horizontal, 3:4 vertical | 2093 × 1568 for a 224-line game; vertical games are as tall as a whole multiple allows |
 | SNES, NES, GENESIS, MASTERSYSTEM, PSX, SATURN, ATARI2600 | 4:3 | 2141 × 1606 |
 | GBA | 3:2 | 2409 × 1606 |
 
-The aspect comes from column `aspect` of `config/systems.tsv`. `steps/45-aspect.sh` writes it as a RetroArch content-directory override (`~/RetroArch-Library/config/<core>/<SYSTEM>.cfg`), which applies only to games in `~/ROMs/<SYSTEM>`.
+The aspect comes from column `aspect` of `config/systems.tsv`. `steps/45-aspect.sh` writes it as a RetroArch content-directory override (`~/RetroArch-Library/config/<core>/<SYSTEM>.cfg`), which applies only to games in `~/ROMs/<SYSTEM>`. Extra keys for one system go in `config/overrides/<core>/<SYSTEM>.cfg`: ARCADE uses it for the integer scaling, a frame delay of 8 ms (input is read later in the frame, so less lag) and a 48 ms audio buffer. Measurements: [docs/shaders.md](docs/shaders.md).
 
 ## Shader
 
-Every TV and arcade system uses **CRT-Royale**, flat, with an aperture grille mask (Trinitron style), scanlines and raised brightness so the mask does not dull the picture. It runs far above 60 fps on the M4. GBA has no CRT: it uses a light LCD grid that imitates the handheld's screen. Comparison and measurements: [docs/shaders.md](docs/shaders.md).
+Arcade games use **CRT-Royale**, flat, with a **slot mask**, the mask of the monitors in Japanese arcade cabinets. TV systems use CRT-Royale, flat, with an aperture grille mask (Trinitron style), scanlines and raised brightness so the mask does not dull the picture. Both run far above 60 fps on the M4. GBA has no CRT: it uses a light LCD grid that imitates the handheld's screen. Comparison and measurements: [docs/shaders.md](docs/shaders.md).
 
 The preset per system is column `shader` of `config/systems.tsv`; `steps/60-shaders.sh` writes it as a content-directory preset.
 
