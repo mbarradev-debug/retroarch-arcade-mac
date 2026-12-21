@@ -1,6 +1,8 @@
 # Shader choice
 
-Chosen: **CRT-Royale, flat, aperture grille** (`shaders/crt-royale-flat-aperture.slangp`) for every TV and arcade system. GBA uses a light LCD grid (`shaders/gba-lcd-grid.slangp`) instead of a CRT.
+- **Arcade:** CRT-Royale, flat, **slot mask** (`shaders/crt-royale-flat-slot.slangp`), with vertical integer scaling, a frame delay of 8 ms and a 48 ms audio buffer. Chosen in DBO-1417, see [Arcade (DBO-1417)](#arcade-dbo-1417).
+- **TV systems:** CRT-Royale, flat, aperture grille (`shaders/crt-royale-flat-aperture.slangp`). Chosen in DBO-1404, see below.
+- **GBA:** a light LCD grid (`shaders/gba-lcd-grid.slangp`) instead of a CRT.
 
 ## Candidates
 
@@ -30,6 +32,35 @@ Brightness is the mean of a downscaled screenshot of the same frame (frame 5400)
 ## Decision
 
 The owner compared the three live on the M30 setup and chose `royale-aperture` with no changes.
+
+## Arcade (DBO-1417)
+
+The owner compared these on the real Mac, switching between them during a game:
+
+- Mega Bezel and koko-aio with a cabinet bezel: rejected. The bezel made the game too small, and the glow blurred the text.
+- crt-guest-advanced, mame_hlsl and crt-hyllian, flat, full height: not chosen.
+- **CRT-Royale, flat, slot mask, with vertical integer scaling** (the setup of the earlier `retroarch-macos-setup` project): chosen.
+
+The slot mask has the RGB stripes of an aperture grille, cut every few lines by thin black bridges, like the monitors of Japanese arcade cabinets. Only `geom_mode_runtime = 0` (flat) and `mask_type = 1` (slot) are set. Every other value is Royale's default.
+
+The display mode stays 1280 × 832 HiDPI, which is 2560 × 1664 pixels, 1:1 with the panel. A larger scaled mode would be drawn bigger and shrunk by macOS, which blurs the mask.
+
+ARCADE extras, in `config/overrides/MAME 2010/ARCADE.cfg`:
+
+| Setting | Value | Why |
+|---|---|---|
+| `video_scale_integer` (vertical axis only) | true | A 224-line game is 7 × = 1568 lines tall (2093 × 1568), so every scanline has the same height |
+| `video_frame_delay` | 8 (auto off) | Input is read and the frame computed 8 ms after vblank: less input lag |
+| `audio_latency` | 48 | Sound closer to the picture than macOS's default of 64 ms |
+
+Measured on the MacBook Air M4, RetroArch 1.22.2, Vulkan, Street Fighter II' Hyper Fighting (`sf2hfj`):
+
+| Check | Result |
+|---|---|
+| Frame time, vsync off, frame delay 8 ms (`tools/bench-shader.sh`, 2 runs) | 13.1 ms with Royale, 11.9 ms with no shader: Royale costs about 1.2 ms |
+| Headroom | about 3.6 ms of the 16.7 ms frame left after the 8 ms delay |
+| 5 minutes with vsync and audio on | 18,000 frames in 299.4 s (60.1 fps) |
+| RetroArch frame statistics (2,048 frames, 2 runs each) | delay 0: 60.00 Hz, 2.2 % deviation. Delay 8: 60.00 Hz, 3.1 to 3.2 % deviation. No dropped frames |
 
 ## Changing the shader
 

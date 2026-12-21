@@ -94,8 +94,18 @@ while IFS=$'\t' read -r system _core core_name _db aspect _ext shader; do
     fail "$system: shader is not $shader"
   fi
   override="$LIBRARY_DIR/config/$core_name/$system.cfg"
-  grep -q '^video_scale_integer = "false"' "$override" 2>/dev/null && grep -q '^aspect_ratio_index' "$override" \
-    || fail "$system: aspect override missing ($aspect)"
+  extra="$REPO/config/overrides/$core_name/$system.cfg"
+  if [[ -f "$extra" ]]; then
+    extra_ok=1
+    while IFS= read -r line; do
+      [[ "$line" =~ ^[a-z0-9_]+\ =\ \".*\"$ ]] || continue
+      grep -qxF "$line" "$override" 2>/dev/null || { fail "$system: override lacks $line"; extra_ok=0; }
+    done < "$extra"
+    [[ $extra_ok -eq 1 ]] && pass "$system: config/overrides/$core_name/$system.cfg applied"
+  else
+    grep -q '^video_scale_integer = "false"' "$override" 2>/dev/null || fail "$system: aspect override missing ($aspect)"
+  fi
+  grep -q '^aspect_ratio_index' "$override" 2>/dev/null || fail "$system: aspect override missing ($aspect)"
 done < <(systems_rows)
 
 # --- controller and button layouts -------------------------------------------------------------

@@ -25,4 +25,4 @@ while IFS=$'\t' read -r system _core core_name _db _aspect _ext shader; do
   info "$system: $shader"
 done < <(systems_rows)
 
-summary_ok "Shaders: CRT-Royale flat aperture grille (TV and arcade), LCD grid (GBA)"
+summary_ok "Shaders: CRT-Royale flat slot mask (arcade), flat aperture grille (TV), LCD grid (GBA)"
